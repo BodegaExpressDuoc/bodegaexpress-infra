@@ -33,7 +33,7 @@ EC2 (Docker Compose, IP elástica)
 |---|---|
 | `docker-compose.yml` | Los 3 microservicios y 2 PostgreSQL |
 | `.env.example` | Plantilla del `.env` (credenciales, puertos, imágenes de ECR, cola SQS). El `.env` no se sube |
-| `cicd.sh` | Lo ejecuta el pipeline de cada microservicio en la EC2 (vía AWS SSM): baja la nueva imagen de ECR y reinicia ese servicio |
+| `cicd.sh` | Lo ejecuta el pipeline de cada microservicio en la EC2 (vía AWS SSM): baja la nueva imagen de ECR, reinicia ese servicio y registra el despliegue en `logs/despliegues.log` (trazabilidad, no se sube al repositorio) |
 | `aws/configurar-aws.sh` | Crea o actualiza ECR, la cola SQS, el Security Group y el API Gateway. Idempotente |
 | `.github/workflows/aws.yml` | Ejecuta `aws/configurar-aws.sh` al cambiar `aws/` en `main` o a mano (Actions → Run workflow) |
 | `postman/bodegaexpress-gateway.postman_collection.json` | Prueba de punta a punta a través del API Gateway: seguridad (401/403), registro y login, artículo con stock bajo (alerta en la Lambda), búsqueda, acceso directo a la EC2 (403) y limpieza. Completar `gatewayUrl` y `ec2Url` |
@@ -177,6 +177,7 @@ request desde `develop`) y cada entrega se marca con un tag anotado en `main`:
 |---|---|---|
 | `v0.1.0` | Evaluación Parcial 2: microservicios con PostgreSQL | ms-usuarios, ms-articulos, ms-busqueda |
 | `v0.2.0` | Evaluación Parcial 3: Docker, CI/CD, SQS, Lambda y API Gateway en AWS | Los 5 repositorios |
+| `v0.3.0` | Examen Final Transversal: registro de despliegues (`logs/despliegues.log`) y escalado de la Lambda con prueba de carga | bodegaexpress-infra, bodegaexpress-lambda |
 
 ## Mejoras futuras
 
