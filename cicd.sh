@@ -18,3 +18,7 @@ docker compose pull "$SERVICIO"
 docker compose up -d "$SERVICIO"
 docker image prune -f
 docker compose ps
+
+# Trazabilidad: una línea por despliegue en logs/despliegues.log (no se sube al repositorio)
+mkdir -p logs
+echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) servicio=$SERVICIO imagen=$(docker compose images -q "$SERVICIO") infra=$(git rev-parse --short HEAD)" >> logs/despliegues.log

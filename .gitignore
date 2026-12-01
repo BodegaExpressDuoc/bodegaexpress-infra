@@ -1,2 +1,5 @@
 ### Variables de entorno locales ###
 .env
+
+### Logs de despliegue (se generan en la EC2) ###
+logs/
